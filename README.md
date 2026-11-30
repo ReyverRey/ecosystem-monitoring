@@ -1,19 +1,19 @@
 # Мониторинг экосистемы
 
-Система мониторинга и прогноза качества воздуха по городам Беларуси (курсовая работа, МГЭИ им. А.Д. Сахарова БГУ).
+Система мониторинга и прогноза качества воздуха по городам Беларуси.
 
 ## Запуск
 
 ```bash
 pip install -r requirements.txt
-python src/clean/parse_belstat_a2.py     # воздух: xlsx -> tidy CSV
-python src/clean/parse_belstat_seis.py   # вода и отходы: xlsx -> tidy CSV
-python src/eda/eda_analysis.py           # EDA: графики и таблицы в reports/
-python src/models/train_forecast.py      # модели прогноза -> метрики и прогноз 2026-2028
-streamlit run app/app.py                 # дашборд
+python src/clean/parse_belstat_a2.py     
+python src/clean/parse_belstat_seis.py   
+python src/eda/eda_analysis.py           
+python src/models/train_forecast.py     
+streamlit run app/app.py                
 ```
 
-Все данные лежат в `data/` и не требуют сети (по ТЗ).
+Все данные лежат в `data/` и не требуют сети.
 
 ## Структура
 

@@ -83,7 +83,6 @@ def auth_screen():
         pet = st.text_input("Имя питомца", key="reg_pet", value="Пушок")
         av = st.selectbox("Аватар питомца", tg.AVATARS, key="reg_avatar")
         reg = st.selectbox("Регион питомца", REGIONS, key="reg_region")
-        st.caption("Питомец будет отражать состояние выбранного региона.")
         if st.button("Создать аккаунт"):
             ok, msg = moderation.check_registration((u2 or "").strip(), p2 or "",
                                                     (pet or "").strip() or "Пушок")
@@ -142,6 +141,10 @@ pol = st.sidebar.selectbox("Загрязняющее вещество", sorted(a
                            format_func=lambda p: POLLUTANT_LABELS.get(p, p))
 
 if page == "Обзор":
+    st.markdown("**Обзор** — карта Беларуси с городами за выбранный год: чем ярче "
+                "и крупнее точка, тем выше концентрация выбранного вещества. "
+                "Здесь видно общую картину года и то, какие города выделяются "
+                "на фоне остальных.")
     year = st.slider("Год", int(air["year"].min()), int(air["year"].max()),
                      int(air["year"].max()))
     sub = air[(air["pollutant"] == pol) & (air["year"] == year)]
@@ -164,6 +167,9 @@ if page == "Обзор":
         st.plotly_chart(fig, width='stretch', config=CHART_CONFIG)
 
 elif page == "Машина времени":
+    st.markdown("**Машина времени** — карта во времени. Нажмите воспроизведение "
+                "под картой — и точки будут меняться от года к году: видно, где "
+                "загрязнение снижалось, а где росло.")
     sub = air[air["pollutant"] == pol]
     fig = px.scatter_map(sub, lat="lat", lon="lon", color="value", size="value",
                          size_max=28, animation_frame="year", hover_name="city",
@@ -174,10 +180,12 @@ elif page == "Машина времени":
                          title=f"Динамика по годам: {POLLUTANT_LABELS[pol]}")
     fig.update_layout(height=620, margin=dict(l=0, r=0))
     st.plotly_chart(fig, width='stretch', config=CHART_CONFIG)
-    st.caption("Используйте кнопку воспроизведения под картой. Годы без наблюдений "
-               "пропускаются.")
 
 elif page == "Динамика и сравнение":
+    st.markdown("**Динамика и сравнение** — численная история городов. Выберите "
+                "города и период: сверху появятся графики по годам, а таблица "
+                "ниже покажет средний, минимальный и максимальный уровни "
+                "и число лет наблюдений по каждому городу.")
     cities = st.multiselect("Города", sorted(air["city"].unique()),
                             default=sorted(air["city"].unique())[:6])
     y0, y1 = st.select_slider("Период", options=sorted(air["year"].unique()),
@@ -201,8 +209,11 @@ elif page == "Тамагочи и квиз":
     import random
 
     st.header(f"{profile['avatar']} {profile['pet_name']} и квиз")
-    st.markdown("Кормите питомца верными ответами: правильный ответ — порция еды. "
-                "За один и тот же вопрос награда даётся не чаще раза в сутки.")
+    st.markdown("**Тамагочи и квиз** — игровая страница для изучения экологии. "
+                "В режиме «Квиз» отвечайте на вопросы о загрязнителях, нормативах "
+                "и метеорологии: правильный ответ — порция еды для питомца "
+                "(за один вопрос награда даётся не чаще раза в сутки). "
+                "В режиме «Угадай год» нужно восстановить скрытое значение ряда.")
     questions = tg.load_questions()
     mode = st.radio("Режим", ["Квиз", "Угадай год"], horizontal=True)
 
@@ -216,7 +227,6 @@ elif page == "Тамагочи и квиз":
             st.session_state.quiz_qid = qid
         q = next(q for q in questions if q["id"] == qid)
         st.subheader(q["question"])
-        st.caption(f"Источник: {q['source']}")
         choice = st.radio("Вариант ответа", q["options"], key=f"opt_{qid}")
         if st.session_state.get("quiz_feedback_qid") == qid:
             st.info(st.session_state.quiz_feedback)
@@ -249,9 +259,8 @@ elif page == "Тамагочи и квиз":
         else:
             label = POLLUTANT_LABELS.get(g["pollutant"], g["pollutant"])
             st.subheader(f"Каким было значение в {g['hidden_year']} году?")
-            st.caption(f"{g['city']}, {label}. Значение {g['prev_year']} года: "
-                       f"{g['prev']:.1f}. Год {g['hidden_year']} скрыт — поставьте "
-                       f"свою точку на графике.")
+            st.markdown(f"**{g['city']}, {label}** · значение {g['prev_year']} "
+                        f"года: {g['prev']:.1f}")
             max_val = max(g["visible"].values())
             guess_val = st.slider("Ваше значение за скрытый год",
                                   min_value=0.0, max_value=float(max_val) * 2,
@@ -387,8 +396,6 @@ elif page == "Экопаспорт":
     plt.close(fig_m)
     st.download_button("Скачать карточку региона", buf.getvalue(),
                        file_name=f"ecopassport_{region}.png", mime="image/png")
-    st.caption("Минская область: блок «Воздух» отсутствует (нет городов в наборе) — "
-               "индекс рассчитан по двум блокам. Не является официальной оценкой.")
 
 else:  # Помощь
     st.header("Помощь")

@@ -336,7 +336,7 @@ elif page == "Экопаспорт":
     region = st.selectbox("Регион", REGIONS)
     c1, c2, c3 = st.columns(3)
     w_air = c1.slider("Вес блока «Воздух»", 0, 100, 33)
-    w_water = c2.slider("Вес блока «Вода»", 0, 100, 34)
+    w_water = c2.slider("Вес блока «Вода»", 0, 100, 33)
     w_waste = c3.slider("Вес блока «Отходы»", 0, 100, 33)
     weights = {"air": w_air, "water": w_water, "waste": w_waste}
 
@@ -378,7 +378,9 @@ elif page == "Экопаспорт":
                                    "index": "Индекс"})
               [["Регион", "Воздух", "Вода", "Отходы", "Индекс"]]
               .sort_values("Индекс", ascending=False))
-    st.dataframe(rating.round(1), width='stretch', hide_index=True)
+    disp = rating.round(1).copy()
+    disp["Воздух"] = disp["Воздух"].fillna("—")
+    st.dataframe(disp, width='stretch', hide_index=True)
 
     fig_m = plt.figure(figsize=(6, 6))
     ax = fig_m.add_subplot(111, polar=True)

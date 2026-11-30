@@ -21,7 +21,8 @@ st.set_page_config(page_title="Мониторинг экосистемы", page_
 
 sys.path.insert(0, str(ROOT / "src" / "features"))
 sys.path.insert(0, str(ROOT / "app"))
-import tamagotchi as tg  # noqa: E402
+import tamagotchi as tg
+import moderation  # noqa: E402
 from passport import build as build_passport  # noqa: E402
 
 # прячем служебные плашки карт
@@ -84,8 +85,10 @@ def auth_screen():
         reg = st.selectbox("Регион питомца", REGIONS, key="reg_region")
         st.caption("Питомец будет отражать состояние выбранного региона.")
         if st.button("Создать аккаунт"):
-            if not u2.strip() or not p2:
-                st.error("Заполните имя пользователя и пароль")
+            ok, msg = moderation.check_registration((u2 or "").strip(), p2 or "",
+                                                    (pet or "").strip() or "Пушок")
+            if not ok:
+                st.error(msg)
             elif tg.register_user(u2.strip(), p2, pet.strip() or "Пушок", av, reg):
                 st.session_state["user"] = tg.authenticate(u2.strip(), p2)
                 st.rerun()
@@ -119,8 +122,13 @@ with st.sidebar.expander("Настроить питомца"):
     av_index = tg.AVATARS.index(profile["avatar"]) if profile["avatar"] in tg.AVATARS else 0
     new_av = st.selectbox("Аватар", tg.AVATARS, index=av_index, key="pet_avatar_input")
     if st.button("Сохранить"):
-        tg.update_pet(user["username"], new_name.strip() or profile["pet_name"], new_av)
-        st.rerun()
+        name2 = (new_name or "").strip() or profile["pet_name"]
+        ok, msg = moderation.check_pet_name(name2)
+        if not ok:
+            st.error(msg)
+        else:
+            tg.update_pet(user["username"], name2, new_av)
+            st.rerun()
 if st.sidebar.button("Выйти"):
     st.session_state.pop("user")
     st.rerun()
@@ -283,10 +291,10 @@ elif page == "Тамагочи и квиз":
                             f"**Факт:** {g['actual']:.1f} · "
                             f"**Отклонение:** {res['error_pct']:.1f} %")
                 if res["win"]:
-                    st.success("Победа! Отклонение не больше 5 % — питомец получает "
+                    st.success("Победа! Отклонение не больше 10 % — питомец получает "
                                "+15 опыта.")
                 else:
-                    st.error("Мимо — отклонение больше 5 %. Попробуйте ещё раз.")
+                    st.error("Мимо — отклонение больше 10 %. Попробуйте ещё раз.")
                 if st.button("Ещё раз"):
                     st.session_state.guess_done = False
                     st.session_state.pop("guess", None)
@@ -409,7 +417,7 @@ else:  # Помощь
   и рейтинг городов по среднему уровню загрязнения.
 - **Тамагочи и квиз** — два режима. В квизе отвечайте на вопросы об экологии
   и кормите питомца. В режиме «Угадай год» спрячется одно значение ряда —
-  поставьте свою точку на графике; если отклонение не больше 5 %, это победа.
+  поставьте свою точку на графике; если отклонение не больше 10 %, это победа.
 - **Экопаспорт** — сводная карточка состояния региона по трём блокам: воздух,
   вода, отходы. Регионы можно сравнивать между собой и проигрывать сценарии
   улучшений в режиме «Что если».

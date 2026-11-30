@@ -50,9 +50,11 @@ def test_feed_and_reward():
 
 
 def test_point_guess():
-    res = tg.evaluate_point_guess(105.0, 100.0)
-    assert res["win"] is True and abs(res["error_pct"] - 5.0) < 1e-9
-    res = tg.evaluate_point_guess(120.0, 100.0)
+    res = tg.evaluate_point_guess(108.0, 100.0)   # 8 % — победа при пороге 10 %
+    assert res["win"] is True and abs(res["error_pct"] - 8.0) < 1e-9
+    res = tg.evaluate_point_guess(110.0, 100.0)   # ровно 10 % — победа
+    assert res["win"] is True
+    res = tg.evaluate_point_guess(112.0, 100.0)   # 12 % — мимо
     assert res["win"] is False
     g = tg.prepare_guess(rng=random.Random(1))
     assert g is not None
@@ -70,6 +72,29 @@ def test_passport_index():
     base = score_with(df, {"air": 1, "water": 1, "waste": 1})
     merged = scen.merge(base, on="region", suffixes=("_s", "_b"))
     assert (merged["index_s"] <= merged["index_b"] + 1e-9).all()
+
+
+def test_moderation():
+    import moderation as mod
+    # чистые значения проходят
+    for good in ("Хлеб", "Глеб", "тебе", "Команда", "Пушок", "user123", "Сукно"):
+        assert mod.is_clean(good) is True, good
+    # грубые и завуалированные написания блокируются
+    for bad in ("хуй", "х*у*й", "ххуууйй", "xуй", "xyй", "заебал", "еблан",
+                "Пиздец", "Блядь", "сука", "дурак", "fuck", "ИДИОТ", "манда"):
+        assert mod.is_clean(bad) is False, bad
+    ok, msg = mod.check_username("ab")
+    assert ok is False and msg
+    ok, _ = mod.check_username("tester_ok")
+    assert ok is True
+    # защита на уровне базы: ValueError при регистрации с грубым именем
+    try:
+        tg.register_user(f"bad{int(time.time() * 1000)}", "pass123", "еблан",
+                         tg.AVATARS[0], "Брестская область")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("register_user пропустил грубое имя питомца")
 
 
 if __name__ == "__main__":

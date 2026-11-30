@@ -9,7 +9,7 @@
 Награда едой:
 - верный ответ в квизе (+10 опыта; один вопрос не даёт награду повторно в течение суток);
 - режим «угадай год»: пользователь ставит точку (своё значение за скрытый год);
-  при отклонении не более 5 % засчитывается победа (+15 опыта).
+  при отклонении не более 10 % засчитывается победа (+15 опыта).
 """
 import hashlib
 import random
@@ -20,6 +20,8 @@ from pathlib import Path
 
 import pandas as pd
 import yaml
+
+import moderation
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "app" / "tamagotchi.db"
@@ -56,6 +58,9 @@ def _conn():
 
 # ---------- регистрация и вход ----------
 def register_user(username, password, pet_name, avatar, region):
+    ok, msg = moderation.check_registration(username, password, pet_name)
+    if not ok:
+        raise ValueError(msg)
     conn = _conn()
     if conn.execute("SELECT 1 FROM users WHERE username=?", (username,)).fetchone():
         conn.close()
@@ -96,6 +101,9 @@ def get_profile(username):
 
 
 def update_pet(username, pet_name, avatar):
+    ok, msg = moderation.check_pet_name(pet_name)
+    if not ok:
+        raise ValueError(msg)
     conn = _conn()
     conn.execute("UPDATE users SET pet_name=?, avatar=? WHERE username=?",
                  (pet_name, avatar, username))
@@ -164,7 +172,7 @@ def guess_stats(user):
             "best_error_pct": min(errs) if errs else None}
 
 
-def evaluate_point_guess(guess_value, actual_value, tol_pct=5.0):
+def evaluate_point_guess(guess_value, actual_value, tol_pct=10.0):
     """Победа — при отклонении не более tol_pct процентов от факта."""
     if actual_value == 0:
         error_pct = 0.0 if guess_value == 0 else 100.0

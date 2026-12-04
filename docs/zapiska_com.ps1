@@ -22,6 +22,13 @@ Write-Output "STEP repaginated"
 if ($doc.TablesOfContents.Count -gt 0) {
     $doc.TablesOfContents.Item(1).Update()
     Write-Output "STEP toc-updated"
+    $doc.TablesOfContents.Item(1).Update()
+    $rng = $doc.TablesOfContents.Item(1).Range
+    $rng.Font.Name = "Times New Roman"
+    $rng.Font.Size = 14
+    $rng.Font.Bold = $false
+    $rng.Font.Color = 0
+    Write-Output "STEP toc-styled"
 } else {
     Write-Output "STEP toc-missing"
 }

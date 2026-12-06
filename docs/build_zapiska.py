@@ -429,13 +429,15 @@ def src(*keys):
 
 # ================= ТИТУЛЬНЫЙ ЛИСТ =================
 def _tpar(text="", bold=False, size=None, align=WD_ALIGN_PARAGRAPH.CENTER,
-          space_before=None):
+          space_before=None, indent=None):
     par = doc.add_paragraph()
     par.paragraph_format.first_line_indent = Cm(0)
     par.paragraph_format.line_spacing = 1.15
     par.alignment = align
     if space_before:
         par.paragraph_format.space_before = Pt(space_before)
+    if indent is not None:
+        par.paragraph_format.left_indent = Cm(indent)
     run = par.add_run(text)
     run.bold = bold
     if size:
@@ -446,36 +448,33 @@ def _tpar(text="", bold=False, size=None, align=WD_ALIGN_PARAGRAPH.CENTER,
 for _text, _bold in [
     ("МИНИСТЕРСТВО ОБРАЗОВАНИЯ РЕСПУБЛИКИ БЕЛАРУСЬ", True),
     ("БЕЛОРУССКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ", True),
-    ("МЕЖДУНАРОДНЫЙ ГОСУДАРСТВЕННЫЙ ЭКОЛОГИЧЕСКИЙ ИНСТИТУТ", True),
-    ("им. А.Д. САХАРОВА", True),
+    ("МЕЖДУНАРОДНЫЙ ГОСУДАРСТВЕННЫЙ ЭКОЛОГИЧЕСКИЙ", True),
+    ("ИНСТИТУТ им. А.Д. САХАРОВА", True),
+    ("Кафедра информационных технологий в экологии и медицине", True),
 ]:
     _tpar(_text, bold=_bold)
 _tpar()
-_tpar("Факультет мониторинга окружающей среды")
-_tpar("Кафедра информационных технологий в экологии и медицине")
+_tpar()
+_tpar()
+_tpar("СИСТЕМА МОНИТОРИНГА КАЧЕСТВА ВОЗДУХА", bold=True)
+_tpar("ПО ГОРОДАМ БЕЛАРУСИ", bold=True)
+_tpar()
+_tpar("Курсовая работа")
+_tpar("направление специальности")
+_tpar("6-05-0611-01 Информационные системы и технологии (в экологии)")
+_tpar()
+_tpar()
+for _text in ("Гапоник Ангелина Михайловна", "", "_________________________"):
+    _tpar(_text, indent=9.0, align=WD_ALIGN_PARAGRAPH.LEFT)
+_tpar()
+for _text in ("Научный руководитель:", "ст. пр. Кот Елена Владимировна", "",
+              "_________________________"):
+    _tpar(_text, indent=9.0, align=WD_ALIGN_PARAGRAPH.LEFT)
 _tpar()
 for _text in ("Допустить к защите", "Заведующий кафедрой",
-              "_________________________ И.А. Тавгень",
-              "«___» _____________ 2026 г."):
-    _tpar(_text, align=WD_ALIGN_PARAGRAPH.RIGHT)
-_tpar()
-_tpar()
-_tpar("СИСТЕМА МОНИТОРИНГА КАЧЕСТВА ВОЗДУХА", bold=True, size=16)
-_tpar("ПО ГОРОДАМ БЕЛАРУСИ", bold=True, size=16)
-_tpar()
-_tpar("Курсовая работа", size=15)
-_tpar("направление специальности 6-05-0611-01")
-_tpar("Информационные системы и технологии (в экологии)")
-_tpar()
-for _text in ("Выполнил:", "студент 4 курса группы А31ИТ1",
-              "Гапоник Ангелина Михайловна", "_________________________"):
-    _tpar(_text, align=WD_ALIGN_PARAGRAPH.RIGHT)
-_tpar()
-for _text in ("Научный руководитель:", "ст. пр. Кот Елена Владимировна",
-              "_________________________"):
-    _tpar(_text, align=WD_ALIGN_PARAGRAPH.RIGHT)
-_tpar()
-_tpar("Минск, 2026", space_before=110)
+              "_____________ И.А. Тавгень", "«___» «_____________» 2026 г."):
+    _tpar(_text, align=WD_ALIGN_PARAGRAPH.LEFT)
+_tpar("Минск, 2026", space_before=135)
 page_break()
 
 # ================= ЗАДАНИЕ =================

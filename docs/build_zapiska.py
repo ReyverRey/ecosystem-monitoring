@@ -428,11 +428,14 @@ def src(*keys):
 
 
 # ================= ТИТУЛЬНЫЙ ЛИСТ =================
-def _tpar(text="", bold=False, size=None, align=WD_ALIGN_PARAGRAPH.CENTER):
+def _tpar(text="", bold=False, size=None, align=WD_ALIGN_PARAGRAPH.CENTER,
+          space_before=None):
     par = doc.add_paragraph()
     par.paragraph_format.first_line_indent = Cm(0)
     par.paragraph_format.line_spacing = 1.15
     par.alignment = align
+    if space_before:
+        par.paragraph_format.space_before = Pt(space_before)
     run = par.add_run(text)
     run.bold = bold
     if size:
@@ -451,6 +454,11 @@ _tpar()
 _tpar("Факультет мониторинга окружающей среды")
 _tpar("Кафедра информационных технологий в экологии и медицине")
 _tpar()
+for _text in ("Допустить к защите", "Заведующий кафедрой",
+              "_________________________ И.А. Тавгень",
+              "«___» _____________ 2026 г."):
+    _tpar(_text, align=WD_ALIGN_PARAGRAPH.RIGHT)
+_tpar()
 _tpar()
 _tpar("СИСТЕМА МОНИТОРИНГА КАЧЕСТВА ВОЗДУХА", bold=True, size=16)
 _tpar("ПО ГОРОДАМ БЕЛАРУСИ", bold=True, size=16)
@@ -463,12 +471,11 @@ for _text in ("Выполнил:", "студент 4 курса группы А3
               "Гапоник Ангелина Михайловна", "_________________________"):
     _tpar(_text, align=WD_ALIGN_PARAGRAPH.RIGHT)
 _tpar()
-for _text in ("Научный руководитель:", "преподаватель",
+for _text in ("Научный руководитель:", "ст. пр. Кот Елена Владимировна",
               "_________________________"):
     _tpar(_text, align=WD_ALIGN_PARAGRAPH.RIGHT)
 _tpar()
-_tpar()
-_tpar("Минск, 2026")
+_tpar("Минск, 2026", space_before=110)
 page_break()
 
 # ================= ЗАДАНИЕ =================

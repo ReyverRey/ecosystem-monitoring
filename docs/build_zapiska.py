@@ -460,18 +460,18 @@ _tpar("СИСТЕМА МОНИТОРИНГА КАЧЕСТВА ВОЗДУХА", b
 _tpar("ПО ГОРОДАМ БЕЛАРУСИ", bold=True)
 _tpar()
 _tpar("Курсовая работа")
-_tpar("направление специальности")
-_tpar("6-05-0611-01 Информационные системы и технологии (в экологии)")
+_tpar("направление специальности 6-05-0611-01")
+_tpar("Информационные системы и технологии (в экологии)")
 _tpar()
 _tpar()
 for _text in ("Гапоник Ангелина Михайловна", "", "_________________________"):
     _tpar(_text, indent=9.0, align=WD_ALIGN_PARAGRAPH.LEFT)
 _tpar()
-for _text in ("Научный руководитель:", "ст. пр. Кот Елена Владимировна", "",
-              "_________________________"):
+for _text in ("Научный руководитель:", "ст. преподаватель кафедры ИТЭиМ", "",
+              "_________________________Е.В.Кот"):
     _tpar(_text, indent=9.0, align=WD_ALIGN_PARAGRAPH.LEFT)
 _tpar()
-for _text in ("Допустить к защите", "Заведующий кафедрой",
+for _text in ("Допустить к защите", "Заведующий кафедрой ИТЭиМ",
               "_____________ И.А. Тавгень", "«___» «_____________» 2026 г."):
     _tpar(_text, align=WD_ALIGN_PARAGRAPH.LEFT)
 _tpar("Минск, 2026", space_before=135)
@@ -518,7 +518,7 @@ page_break()
 
 # ================= РЕФЕРАТ (русский) =================
 h1x("РЕФЕРАТ")
-p("Курсовая работа 25 страниц, 3 рисунка, 7 таблиц, 22 источника, 2 приложения.",
+p("Курсовая работа 25 страниц, 3 рисунка, 7 таблиц, 22 источника, 3 приложения.",
   indent=False)
 p("КЛЮЧЕВЫЕ СЛОВА: МОНИТОРИНГ, АТМОСФЕРНЫЙ ВОЗДУХ, ЗАГРЯЗНЯЮЩИЕ ВЕЩЕСТВА, "
   "АНАЛИЗ ВРЕМЕННЫХ РЯДОВ, ОЦЕНКА ТРЕНДОВ, ЭКОПАСПОРТ, ДАШБОРД, STREAMLIT, PYTHON.",
@@ -546,7 +546,7 @@ page_break()
 
 # ================= РЭФЕРАТ (белорусский) =================
 h1x("РЭФЕРАТ")
-p("Курсавая работа 25 старонак, 3 рысункі, 7 табліц, 22 крыніцы, 2 дадаткі.",
+p("Курсавая работа 25 старонак, 3 рысункі, 7 табліц, 22 крыніцы, 3 дадаткі.",
   indent=False)
 p("КЛЮЧАВЫЯ СЛОВЫ: МАНІТОРЫНГ, АТМАСФЕРНАЕ ПАВЕТРА, ЗАБРУДЖВАЛЬНЫЯ РЭЧЫВЫ, "
   "АНАЛІЗ ЧАСОВЫХ РАДАЎ, АЦЭНКА ТРЭНДАЎ, ЭКАПАШПАРТ, ДАШБОРД, STREAMLIT, PYTHON.",
@@ -554,7 +554,7 @@ p("КЛЮЧАВЫЯ СЛОВЫ: МАНІТОРЫНГ, АТМАСФЕРНАЕ П�
 p("Актуальнасць даследавання абумоўлена неабходнасцю даступнага праграмнага "
   "інструмента, які аб’ядноўвае афіцыйныя даныя маніторынгу якасці паветра, метады "
   "статыстычнага аналізу і зручны карыстальніцкі інтэрфейс.")
-p("Мэтай працы з’яўляецца распрацоўка інфармацыйнай сістэмы маніторынгу якасці "
+p("Мэтай работы з’яўляецца распрацоўка інфармацыйнай сістэмы маніторынгу якасці "
   "паветра па гарадах Беларусі, якая ўключае канвеер збору і ачысткі даных, "
   "разведачны аналіз, зводную ацэнку стану рэгіёнаў і інтэрактыўны дашборд.")
 p("Задачы: вывучыць прадметную вобласць і існуючыя сістэмы маніторынгу; сабраць "
@@ -574,7 +574,7 @@ page_break()
 
 # ================= ABSTRACT (английский) =================
 h1x("ABSTRACT")
-p("Course work: 25 pages, 3 figures, 7 tables, 22 sources, 2 appendices.",
+p("Course work: 25 pages, 3 figures, 7 tables, 22 sources, 3 appendices.",
   indent=False)
 p("KEYWORDS: MONITORING, AMBIENT AIR, POLLUTANTS, TIME SERIES ANALYSIS, TREND "
   "ESTIMATION, ECO-PASSPORT, DASHBOARD, STREAMLIT, PYTHON.", indent=False, italic=True)
@@ -740,7 +740,7 @@ bullets([
 p("Сопоставление систем по ключевым для пользователя критериям приведено "
   "в таблице 1.2.")
 add_table("Сравнение систем по ключевым критериям",
-          ["Критерий", "РИСАМОС", "IQAir, Windy", "AirMQ", "Наша система"],
+          ["Критерий", "РИСАМОС", "IQAir, Windy", "AirMQ", "Разрабатываемая система"],
           [["Данные", "официальные", "модели и станции", "датчики сообщества",
             "официальные"],
            ["История", "ежегодники", "архив сервиса", "с момента установки",
@@ -1046,34 +1046,32 @@ page_break()
 appendix_head("А", "Структура программы")
 code_block([
     "air-quality-belarus/",
-    "├── app/                        приложение",
-    "│   ├── app.py                  дашборд (страницы, регистрация)",
-    "│   ├── tamagotchi.py           питомец, квиз, «угадай год», SQLite",
-    "│   ├── moderation.py           фильтр недопустимых слов",
-    "│   └── questions.yaml          банк вопросов квиза",
+    "├── app/                           приложение",
+    "│   ├── app.py                     дашборд (страницы, регистрация)",
+    "│   ├── tamagotchi.py              питомец, квиз, SQLite",
+    "│   ├── moderation.py              фильтр недопустимых слов",
+    "│   └── questions.yaml             банк вопросов квиза",
     "├── src/",
-    "│   ├── sources/",
-    "│   │   └── fetch_belstat_api.py    запросы к SDMX API",
-    "│   ├── clean/",
-    "│   │   ├── parse_belstat_a2.py     разбор воздуха",
-    "│   │   ├── parse_belstat_seis.py   разбор воды и отходов",
-    "│   │   └── parse_minpriroda_rtf.py разбор отчёта RTF",
-    "│   ├── eda/",
-    "│   │   └── eda_analysis.py         разведочный анализ",
-    "│   └── features/",
-    "│       └── passport.py             экопаспорт регионов",
-    "├── tests/",
-    "│   ├── test_units.py               юнит-тесты",
-    "│   └── test_app_smoke.py           smoke-тест страниц",
-    "├── data/",
-    "│   ├── raw/                    исходные публикации",
-    "│   └── processed/              tidy-датасеты (CSV)",
-    "├── reports/",
-    "│   ├── figures/                графики и скриншоты",
-    "│   └── EDA_выводы.md           выводы",
-    "├── docs/",
-    "│   ├── build_zapiska.py        сборка записки",
-    "│   └── make_architecture.py    схема архитектуры",
+    "│   ├── sources/fetch_belstat_api.py   запросы к SDMX API",
+    "│   ├── clean/parse_belstat_a2.py      разбор воздуха",
+    "│   ├── clean/parse_belstat_seis.py    разбор воды и отходов",
+    "│   ├── clean/parse_minpriroda_rtf.py  разбор отчёта RTF",
+    "│   ├── eda/eda_analysis.py            разведочный анализ",
+    "│   ├── models/train_forecast.py       обучение и оценка моделей",
+    "│   └── features/passport.py           экопаспорт регионов",
+    "├── tests/test_units.py             юнит-тесты",
+    "├── tests/test_app_smoke.py         smoke-тест страниц",
+    "├── data/raw/                       исходные публикации",
+    "├── data/processed/                 tidy-датасеты (CSV)",
+    "├── reports/figures/                графики и скриншоты",
+    "├── reports/EDA_выводы.md           выводы анализа",
+    "├── docs/build_zapiska.py           сборка записки",
+    "├── docs/build_presentation.py      сборка презентации",
+    "├── docs/make_architecture.py       схема архитектуры",
+    "├── .streamlit/config.toml          настройки интерфейса",
+    "├── launch.py                       запуск дашборда",
+    "├── Запуск дашборда.bat             ярлык запуска",
+    "├── Остановить дашборд.bat          ярлык остановки",
     "├── requirements.txt",
     "└── README.md",
 ])
@@ -1146,6 +1144,43 @@ def fix_dashes(document):
 
 
 fix_dashes(doc)
+
+# ================= ПРИЛОЖЕНИЕ В =================
+page_break()
+appendix_head("В", "Листинг программы")
+p("Приведены исходные тексты модулей программы. Файлы данных (банк вопросов "
+  "квиза, tidy-датасеты) и служебные настройки в листинг не включены.",
+  indent=False)
+for _rel in (
+    "launch.py",
+    "app/app.py",
+    "app/tamagotchi.py",
+    "app/moderation.py",
+    "src/sources/fetch_belstat_api.py",
+    "src/clean/parse_belstat_a2.py",
+    "src/clean/parse_belstat_seis.py",
+    "src/clean/parse_minpriroda_rtf.py",
+    "src/eda/eda_analysis.py",
+    "src/models/train_forecast.py",
+    "src/features/passport.py",
+    "tests/test_units.py",
+    "tests/test_app_smoke.py",
+):
+    _fh = doc.add_paragraph()
+    _fh.paragraph_format.first_line_indent = Cm(0)
+    _fh.paragraph_format.space_before = Pt(12)
+    _fh.paragraph_format.space_after = Pt(2)
+    _fh.paragraph_format.line_spacing = 1.0
+    _fh.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    _hr = _fh.add_run(_rel)
+    _hr.bold = True
+    _hr.font.name = "Times New Roman"
+    _hr.font.size = Pt(11)
+    _lines = [
+        ln.expandtabs(4).rstrip() if ln.strip() else ""
+        for ln in (ROOT / _rel).read_text(encoding="utf-8").splitlines()
+    ]
+    code_block(_lines, fs=10)
 
 DST.parent.mkdir(parents=True, exist_ok=True)
 doc.save(DST)

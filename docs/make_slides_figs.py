@@ -54,8 +54,8 @@ def arrow(ax, p1, p2, label="", rad=0.0, ls=(0, (4, 3))):
 
 
 # ---------------- ER-диаграмма ----------------
-fig, ax = plt.subplots(figsize=(12.2, 5.6), dpi=200)
-ax.set_xlim(0, 12.2)
+fig, ax = plt.subplots(figsize=(8.4, 5.6), dpi=200)
+ax.set_xlim(0, 8.4)
 ax.set_ylim(0, 5.6)
 ax.axis("off")
 
@@ -72,13 +72,13 @@ table_box(ax, 4.35, 3.35, 3.1, "state", [
     "user           PK/FK  TEXT",
     "xp                    INTEGER",
     "last_feed_ts          REAL",
-], note="1 : 1 — состояние питомца")
+])
 table_box(ax, 0.35, 0.55, 3.4, "answers", [
     "user            FK  TEXT",
     "question_id         TEXT",
     "ts                  REAL",
     "correct             INTEGER",
-], note="1 : N — ответы квиза")
+])
 table_box(ax, 4.35, 0.55, 3.4, "guesses", [
     "user            FK  TEXT",
     "year                INTEGER",
@@ -86,18 +86,11 @@ table_box(ax, 4.35, 0.55, 3.4, "guesses", [
     "actual_value        REAL",
     "error_pct           REAL",
     "win                 INTEGER",
-], note="1 : N — попытки «угадай год»")
+])
 
 arrow(ax, (3.75, 4.15), (4.35, 4.15), "1 : 1")
 arrow(ax, (3.4, 3.05), (5.0, 2.77), rad=-0.1, label="1 : N")
-arrow(ax, (2.05, 3.05), (2.05, 2.55))
-
-ax.text(8.05, 4.3, "SQLite, файл app/data.db\nХранится локально,\nбез сервера БД",
-        ha="left", va="top", fontsize=10.5, color=NAVY)
-ax.text(8.05, 3.05, "users — учётные записи:\nпароль хранится как\nсоль + хеш (PBKDF2).",
-        ha="left", va="top", fontsize=9.2, color=GRAY)
-ax.text(8.05, 1.95, "state — сытость/опыт,\nanswers — история квиза,\nguesses — история\n«угадай год».",
-        ha="left", va="top", fontsize=9.2, color=GRAY)
+arrow(ax, (2.05, 3.05), (2.05, 2.2), "1 : N")
 
 fig.subplots_adjust(0, 0, 1, 1)
 fig.savefig(FIG / "db_schema.png", dpi=200, facecolor="white")

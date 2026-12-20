@@ -87,7 +87,7 @@ def dot(slide, x, y, d=0.11, fill=INK):
     return shape(slide, MSO_SHAPE.OVAL, x, y, d, d, fill)
 
 
-def badge(slide, x, y, d, text, size=14, fill=INK, color=WHITE):
+def badge(slide, x, y, d, text, size=15.5, fill=INK, color=WHITE):
     shape(slide, MSO_SHAPE.OVAL, x, y, d, d, fill)
     txbox(slide, x, y + d / 2 - (size * 1.33 / 72) / 2, d, 0.5, text, size=size, bold=True,
           color=color, align=PP_ALIGN.CENTER)
@@ -112,11 +112,11 @@ def wave(slide, title):
 
 
 def plain(slide, num, title, subtitle=None):
-    badge(slide, 0.62, 0.42, 0.62, str(num), size=15)
+    badge(slide, 0.62, 0.42, 0.62, str(num), size=16.5)
     txbox(slide, 1.42, 0.38, 11.2, 0.7, title.upper(), size=25, bold=True,
           color=INK)
     if subtitle:
-        txbox(slide, 1.44, 1.08, 11.0, 0.4, subtitle, size=13, color=MUTED)
+        txbox(slide, 1.44, 1.08, 11.0, 0.4, subtitle, size=14.5, color=MUTED)
 
 
 def image_fit(slide, name, x, y, max_w, max_h):
@@ -127,7 +127,7 @@ def image_fit(slide, name, x, y, max_w, max_h):
                                     int(iw * scale), int(ih * scale))
 
 
-def table(slide, x, y, width, rows, ratios, size=10.5, row_h=0.52):
+def table(slide, x, y, width, rows, ratios, size=12, row_h=0.52):
     ncols = len(rows[0])
     shp = slide.shapes.add_table(len(rows), ncols, Inches(x), Inches(y),
                                  Inches(width), Inches(row_h * len(rows)))
@@ -170,19 +170,19 @@ txbox(s, 0.9, 1.05, 8.6, 2.7,
       "СИСТЕМА\nМОНИТОРИНГА ВОЗДУХА\nПО ГОРОДАМ БЕЛАРУСИ",
       size=40, bold=True, color=INK, spacing=1.02)
 pill = card(s, 0.92, 4.05, 2.95, 0.56, LILAC, 0.5)
-txbox(s, 0.92, 4.17, 2.95, 0.4, "КУРСОВАЯ РАБОТА", size=13, bold=True,
+txbox(s, 0.92, 4.17, 2.95, 0.4, "КУРСОВАЯ РАБОТА", size=14.5, bold=True,
       color=INK, align=PP_ALIGN.CENTER)
 txbox(s, 0.9, 5.0, 7.4, 0.9, "Гапоник Ангелина Михайловна\n4 курс · группа А31ИТ1",
-      size=15, color=GRAY)
+      size=16.5, color=GRAY)
 txbox(s, 0.9, 6.15, 7.4, 0.8,
       "Научный руководитель: Е.В. Кот,\nст. преподаватель кафедры ИТЭиМ",
-      size=12, color=MUTED)
+      size=13.5, color=MUTED)
 for i, (value, label) in enumerate([("12", "городов в выборке"),
                                     ("21", "год наблюдений"),
                                     ("5", "загрязняющих веществ")]):
     y = 1.5 + i * 1.75
     badge(s, 10.35, y, 0.95, value, size=24)
-    txbox(s, 10.35, y + 1.02, 2.6, 0.4, label, size=12, color=GRAY)
+    txbox(s, 10.35, y + 1.02, 2.6, 0.4, label, size=13.5, color=GRAY)
 notes(s, "Добрый день! Тема работы — «Система мониторинга качества воздуха "
          "по городам Беларуси». Это не только анализ, но и работающая система: "
          "конвейер данных, расчёты и дашборд.")
@@ -201,10 +201,10 @@ for i, (value, label) in enumerate([
     x = 0.85 + i * 4.0
     card(s, x, 3.65, 3.65, 1.55, LILAC)
     txbox(s, x + 0.3, 3.8, 3.1, 0.7, value, size=32, bold=True, color=INK)
-    txbox(s, x + 0.3, 4.55, 3.1, 0.5, label, size=12, color=GRAY)
+    txbox(s, x + 0.3, 4.55, 3.1, 0.5, label, size=13.5, color=GRAY)
 txbox(s, 0.85, 5.75, 11.4, 0.9,
       "Справочники не дают ни сравнения городов, ни динамики. Система сводит "
-      "публикации, считает тренды и показывает результат.", size=14, color=GRAY)
+      "публикации, считает тренды и показывает результат.", size=15.5, color=GRAY)
 notes(s, "Данные публикуются справочниками и ежегодниками: сравнить города "
          "и увидеть динамику по ним трудно. Сеть — 26 городов и 87 постов. "
          "Система собирает эти публикации и делает их пригодными для анализа.")
@@ -214,21 +214,21 @@ s = new_slide()
 blob(s, -1.5, 5.3, 3.6, LILAC2)
 plain(s, 3, "Объект и предмет исследования")
 card(s, 0.85, 1.75, 5.65, 2.45, LILAC)
-txbox(s, 1.15, 1.95, 5.0, 0.3, "ОБЪЕКТ", size=12, bold=True, color=INK)
+txbox(s, 1.15, 1.95, 5.0, 0.3, "ОБЪЕКТ", size=13.5, bold=True, color=INK)
 txbox(s, 1.15, 2.35, 5.05, 1.7,
       "Воздух городов Беларуси и то, как его состояние фиксирует официальная "
       "статистика.", size=17, color=GRAY, spacing=1.15)
 card(s, 6.85, 1.75, 5.65, 2.45, LILAC)
-txbox(s, 7.15, 1.95, 5.0, 0.3, "ПРЕДМЕТ", size=12, bold=True, color=INK)
+txbox(s, 7.15, 1.95, 5.0, 0.3, "ПРЕДМЕТ", size=13.5, bold=True, color=INK)
 txbox(s, 7.15, 2.35, 5.05, 1.7,
       "Путь данных: сбор, очистка, анализ и интерфейс, который делает "
       "их понятными.", size=17, color=GRAY, spacing=1.15)
 card(s, 0.85, 4.55, 4.85, 0.58, INK, 0.5)
 txbox(s, 0.85, 4.68, 4.85, 0.35, "12 городов · 5 веществ · 2005–2025",
-      size=13, bold=True, color=WHITE, align=PP_ALIGN.CENTER)
+      size=14.5, bold=True, color=WHITE, align=PP_ALIGN.CENTER)
 txbox(s, 0.85, 5.55, 11.4, 0.9,
       "Границы: годовые агрегаты официальной статистики; система не заменяет "
-      "оперативные данные Белгидромета.", size=14, color=MUTED)
+      "оперативные данные Белгидромета.", size=15.5, color=MUTED)
 notes(s, "Объект — воздух городов и его отражение в статистике. Предмет — "
          "путь данных и программная реализация. Работаем с годовыми данными: "
          "12 городов, пять веществ, 2005–2025.")
@@ -238,7 +238,7 @@ s = new_slide()
 blob(s, 11.4, -1.3, 3.0, LILAC2)
 wave(s, "Откуда данные")
 txbox(s, 0.85, 1.45, 11.0, 0.4, "Пять официальных источников — один формат",
-      size=13, color=MUTED)
+      size=14.5, color=MUTED)
 sources = [
     "Белстат A.2 — концентрации по 12 городам",
     "Белстат C.1–C.16, I.1 — вода и отходы",
@@ -250,17 +250,17 @@ for i, text in enumerate(sources):
     y = 1.95 + i * 0.78
     card(s, 0.85, y, 6.7, 0.62, LILAC2, 0.5)
     dot(s, 1.1, y + 0.26, 0.1)
-    txbox(s, 1.35, y + 0.13, 6.0, 0.4, text, size=13, color=GRAY)
+    txbox(s, 1.35, y + 0.13, 6.0, 0.4, text, size=14.5, color=GRAY)
 card(s, 7.95, 1.9, 4.5, 3.65, INK)
 for i, (value, label) in enumerate([("6739", "строк по воздуху"),
                                     ("79 %", "значений заполнено"),
                                     ("5", "источников в конвейере")]):
     y = 2.15 + i * 1.1
     txbox(s, 8.3, y, 3.8, 0.55, value, size=28, bold=True, color=WHITE)
-    txbox(s, 8.3, y + 0.52, 3.8, 0.4, label, size=11.5, color=PALE)
+    txbox(s, 8.3, y + 0.52, 3.8, 0.4, label, size=13, color=PALE)
 txbox(s, 0.85, 5.95, 11.4, 0.8,
       "Сложность — в формате: зоны наблюдения, диапазоны вместо чисел, "
-      "пропуски. Без отдельного разборщика не обойтись.", size=13, color=MUTED)
+      "пропуски. Без отдельного разборщика не обойтись.", size=14.5, color=MUTED)
 notes(s, "Источники — публикации Белстата, SDMX API и отчёт Минприроды. "
          "Всё сводится к tidy-формату: одна строка — одно измерение. "
          "Получилось 6739 строк по воздуху, заполнено 79 %.")
@@ -269,14 +269,14 @@ notes(s, "Источники — публикации Белстата, SDMX API
 s = new_slide()
 blob(s, -1.6, 5.2, 3.8, LILAC2)
 plain(s, 5, "Цель и шаги")
-txbox(s, 0.85, 1.6, 4.4, 0.3, "ЦЕЛЬ", size=11, bold=True, color=MUTED)
+txbox(s, 0.85, 1.6, 4.4, 0.3, "ЦЕЛЬ", size=12.5, bold=True, color=MUTED)
 txbox(s, 0.85, 2.0, 4.9, 2.6,
       "Свести разрозненные публикации в систему, которая показывает состояние "
       "воздуха и объясняет его.", size=20, color=INK, spacing=1.2)
 shape(s, MSO_SHAPE.RECTANGLE, 0.87, 4.75, 4.3, 0.02, PALE)
 txbox(s, 0.85, 5.05, 4.9, 0.9,
       "Результат — работающее приложение,\nа не набор разрозненных графиков.",
-      size=12.5, color=MUTED)
+      size=14, color=MUTED)
 tasks = [
     "Разобраться в нормативах и сервисах",
     "Собрать воздух, воду и отходы",
@@ -290,8 +290,8 @@ for i, t in enumerate(tasks):
     row = i % 3
     x = 6.1 + col * 3.55
     y = 1.95 + row * 1.55
-    badge(s, x, y, 0.5, str(i + 1), size=12)
-    txbox(s, x + 0.7, y + 0.02, 2.65, 0.85, t, size=13, color=GRAY, spacing=1.1)
+    badge(s, x, y, 0.5, str(i + 1), size=13.5)
+    txbox(s, x + 0.7, y + 0.02, 2.65, 0.85, t, size=14.5, color=GRAY, spacing=1.1)
 notes(s, "Цель — единая система, а не набор графиков. Шесть шагов: изучить "
          "предметную область, собрать и очистить данные, проанализировать, "
          "посчитать экопаспорт, сделать интерфейс и проверить его.")
@@ -300,7 +300,7 @@ notes(s, "Цель — единая система, а не набор граф�
 s = new_slide()
 blob(s, 12.0, 5.9, 3.0, LILAC2)
 wave(s, "Инструменты и модели")
-txbox(s, 0.85, 1.45, 4.8, 0.3, "СТЕК", size=11, bold=True, color=MUTED)
+txbox(s, 0.85, 1.45, 4.8, 0.3, "СТЕК", size=12.5, bold=True, color=MUTED)
 stack = [
     "Python · pandas · openpyxl",
     "NumPy · SciPy · Matplotlib",
@@ -310,12 +310,12 @@ stack = [
 for i, text in enumerate(stack):
     y = 1.85 + i * 0.78
     card(s, 0.85, y, 4.6, 0.62, LILAC2, 0.5)
-    txbox(s, 1.15, y + 0.13, 4.0, 0.4, text, size=13, color=GRAY)
+    txbox(s, 1.15, y + 0.13, 4.0, 0.4, text, size=14.5, color=GRAY)
 txbox(s, 0.85, 5.15, 4.7, 0.8,
       "Один язык на всех этапах:\nот разбора файлов до интерфейса.",
-      size=12, color=MUTED)
+      size=13.5, color=MUTED)
 card(s, 5.95, 1.75, 6.5, 4.45, LILAC)
-txbox(s, 6.25, 1.95, 6.0, 0.3, "ФОРМУЛЫ", size=11, bold=True, color=INK)
+txbox(s, 6.25, 1.95, 6.0, 0.3, "ФОРМУЛЫ", size=12.5, bold=True, color=INK)
 formulas = [
     ("Тренд — Тейл–Сен", "slope = med (xj − xi)/(j − i)"),
     ("Связь — Пирсон", "r = cov(x, y)/(σx·σy)"),
@@ -324,11 +324,11 @@ formulas = [
 ]
 for i, (name, formula) in enumerate(formulas):
     y = 2.4 + i * 0.92
-    txbox(s, 6.25, y, 6.0, 0.3, name, size=11.5, color=GRAY)
-    txbox(s, 6.25, y + 0.28, 6.0, 0.4, formula, size=14.5, color=INK_D, bold=True)
+    txbox(s, 6.25, y, 6.0, 0.3, name, size=13, color=GRAY)
+    txbox(s, 6.25, y + 0.28, 6.0, 0.4, formula, size=16, color=INK_D, bold=True)
 txbox(s, 0.85, 6.45, 11.4, 0.4,
       "Тейл–Сен устойчив к выбросам; интервалы — бутстрэп по каждой серии.",
-      size=12, color=MUTED, italic=True)
+      size=13.5, color=MUTED, italic=True)
 notes(s, "Стек — Python, pandas, SciPy, Streamlit и SQLite. Считаем наклон "
          "Тейла–Сена, корреляцию Пирсона, min-max шкалу и взвешенный индекс. "
          "Формулы (1)–(3) — в главе 2 записки.")
@@ -348,10 +348,10 @@ tables = [
 for i, (name, desc) in enumerate(tables):
     y = 1.75 + i * 0.95
     dot(s, 9.65, y + 0.08, 0.11)
-    txbox(s, 9.9, y, 3.0, 0.3, name, size=13, bold=True, color=INK)
-    txbox(s, 9.9, y + 0.3, 3.0, 0.4, desc, size=11, color=MUTED)
+    txbox(s, 9.9, y, 3.0, 0.3, name, size=14.5, bold=True, color=INK)
+    txbox(s, 9.9, y + 0.3, 3.0, 0.4, desc, size=12.5, color=MUTED)
 txbox(s, 9.65, 5.75, 3.2, 0.8, "Пароль — соль + хеш;\nбаза лежит локально.",
-      size=11, color=MUTED)
+      size=12.5, color=MUTED)
 notes(s, "Состояние пользователей и игры хранится в SQLite: users, state, "
          "answers и guesses. Пароли — соль и хеш, база локальная, сервер не нужен.")
 
@@ -359,7 +359,7 @@ notes(s, "Состояние пользователей и игры хранит
 s = new_slide()
 wave(s, "Что делает код")
 txbox(s, 0.85, 1.5, 11.0, 0.4,
-      "Семь модулей — от ячейки Excel до страницы дашборда", size=13, color=MUTED)
+      "Семь модулей — от ячейки Excel до страницы дашборда", size=14.5, color=MUTED)
 rows = [
     ["Модуль", "Функции", "Задача"],
     ["parse_belstat_a2.py", "parse_cell()", "ячейка → число, зона, диапазон"],
@@ -370,9 +370,9 @@ rows = [
     ["tamagotchi.py", "register_user()", "аккаунт, питомец, «угадай год»"],
     ["moderation.py", "check_registration()", "фильтр нецензурных слов"],
 ]
-table(s, 0.85, 2.0, 11.6, rows, [3.0, 4.1, 4.8], size=10.5, row_h=0.55)
+table(s, 0.85, 2.0, 11.6, rows, [3.0, 4.1, 4.8], size=12, row_h=0.58)
 txbox(s, 0.85, 6.4, 11.4, 0.4,
-      "Модули проверяются юнит-тестами, страницы — smoke-тестом.", size=12,
+      "Модули проверяются юнит-тестами, страницы — smoke-тестом.", size=13.5,
       color=MUTED, italic=True)
 notes(s, "Ключевые функции: разбор ячеек, листов и SDMX, оценка трендов, "
          "экопаспорт, регистрация с проверкой ввода. Всё покрыто тестами.")
@@ -391,10 +391,10 @@ points = [
 for i, (name, desc) in enumerate(points):
     y = 1.75 + i * 1.25
     dot(s, 9.35, y + 0.1, 0.11)
-    txbox(s, 9.6, y, 3.3, 0.3, name, size=13, bold=True, color=INK)
-    txbox(s, 9.6, y + 0.3, 3.3, 0.6, desc, size=11, color=MUTED)
+    txbox(s, 9.6, y, 3.3, 0.3, name, size=14.5, bold=True, color=INK)
+    txbox(s, 9.6, y + 0.3, 3.3, 0.6, desc, size=12.5, color=MUTED)
 txbox(s, 9.35, 5.7, 3.4, 0.9, "Связь — CSV и SQLite:\nконвейер заменяется отдельно.",
-      size=11, color=MUTED)
+      size=12.5, color=MUTED)
 notes(s, "Система разделена на компоненты: конвейер, аналитика, интерфейс, "
          "геймификация и хранилище. Слабая связность позволяет заменить "
          "конвейер, не трогая интерфейс.")
@@ -407,9 +407,9 @@ card(s, 0.75, 1.65, 6.0, 4.5, LILAC2)
 image_fit(s, "app_obzor.png", 0.9, 1.78, 5.7, 4.25)
 card(s, 6.95, 1.65, 5.7, 4.5, LILAC2)
 image_fit(s, "app_dinamika.png", 7.1, 1.78, 5.4, 4.25)
-txbox(s, 0.9, 6.35, 6.0, 0.3, "Карта: концентрация за выбранный год", size=11,
+txbox(s, 0.9, 6.35, 6.0, 0.3, "Карта: концентрация за выбранный год", size=12.5,
       color=MUTED)
-txbox(s, 7.25, 6.35, 5.2, 0.3, "Динамика: сравнение городов за период", size=11,
+txbox(s, 7.25, 6.35, 5.2, 0.3, "Динамика: сравнение городов за период", size=12.5,
       color=MUTED)
 notes(s, "На карте города окрашены по концентрации за год, на соседней "
          "странице — графики динамики и рейтинг. Всё работает локально.")
@@ -425,8 +425,8 @@ items = [
 ]
 for i, (num, text) in enumerate(items):
     y = 1.8 + i * 1.55
-    badge(s, 0.85, y, 0.52, num, size=13)
-    txbox(s, 1.55, y + 0.02, 3.3, 0.95, text, size=13.5, color=GRAY, spacing=1.1)
+    badge(s, 0.85, y, 0.52, num, size=14.5)
+    txbox(s, 1.55, y + 0.02, 3.3, 0.95, text, size=15, color=GRAY, spacing=1.1)
 card(s, 5.15, 1.55, 7.45, 4.95, LILAC2)
 image_fit(s, "app_ekopasport.png", 5.3, 1.68, 7.15, 4.7)
 notes(s, "Экопаспорт — профиль региона, настраиваемые веса и сценарий "
@@ -441,13 +441,13 @@ for i, (value, label) in enumerate([("48", "вопросов\nв четырёх 
                                     ("6", "страниц\nв дашборде")]):
     x = 0.9 + i * 4.0
     badge(s, x, 1.9, 1.5, value, size=24)
-    txbox(s, x + 1.75, 2.2, 2.1, 0.9, label, size=12, color=GRAY, spacing=1.15)
+    txbox(s, x + 1.75, 2.2, 2.1, 0.9, label, size=13.5, color=GRAY, spacing=1.15)
 txbox(s, 0.85, 4.05, 11.5, 0.9,
       "Питомец-хранитель: сытость растёт за верные ответы, здоровье зависит "
       "от индекса региона.", size=16, color=INK, spacing=1.15)
 txbox(s, 0.85, 5.2, 11.5, 0.7,
       "Награда — раз в сутки; прогресс хранится в SQLite и не теряется "
-      "при перезапуске.", size=13, color=MUTED)
+      "при перезапуске.", size=14.5, color=MUTED)
 notes(s, "Игровой модуль: 48 вопросов, режим «угадай год» с порогом 10 % "
          "и питомец, чьё состояние зависит от региона. Награда — раз в сутки.")
 
@@ -463,9 +463,9 @@ tiles = [
 for i, (value, label) in enumerate(tiles):
     y = 1.7 + i * 1.5
     txbox(s, 0.85, y, 4.0, 0.6, value, size=26, bold=True, color=INK)
-    txbox(s, 0.85, y + 0.5, 4.0, 0.5, label, size=11.5, color=MUTED)
+    txbox(s, 0.85, y + 0.5, 4.0, 0.5, label, size=13, color=MUTED)
 txbox(s, 0.85, 6.2, 11.4, 0.4,
-      "NO₂: снижение в трёх городах, рост — в Орше.", size=12, color=MUTED,
+      "NO₂: снижение в трёх городах, рост — в Орше.", size=13.5, color=MUTED,
       italic=True)
 card(s, 4.95, 1.55, 7.6, 4.95, WHITE)
 image_fit(s, "air_CO_by_city.png", 5.05, 1.65, 7.4, 4.75)
@@ -487,17 +487,17 @@ done = [
 for i, text in enumerate(done):
     y = 1.75 + i * 0.72
     dot(s, 0.95, y + 0.1, 0.13)
-    txbox(s, 1.3, y, 6.7, 0.5, text, size=14, color=GRAY)
+    txbox(s, 1.3, y, 6.7, 0.5, text, size=15.5, color=GRAY)
 card(s, 8.35, 1.65, 4.2, 3.0, LILAC)
-txbox(s, 8.65, 1.85, 3.7, 0.3, "ПРОВЕРЕНО", size=11, bold=True, color=INK)
+txbox(s, 8.65, 1.85, 3.7, 0.3, "ПРОВЕРЕНО", size=12.5, bold=True, color=INK)
 checks = ["юнит-тесты модулей", "smoke-тест страниц",
           "контрольные суммы", "ручная проверка интерфейса"]
 for i, text in enumerate(checks):
-    txbox(s, 8.65, 2.3 + i * 0.55, 3.7, 0.4, "— " + text, size=12, color=GRAY)
+    txbox(s, 8.65, 2.3 + i * 0.55, 3.7, 0.4, "— " + text, size=13.5, color=GRAY)
 card(s, 0.85, 5.45, 11.6, 0.9, INK, 0.25)
 txbox(s, 1.15, 5.68, 11.0, 0.5,
       "Цель достигнута. Дальше — данные Белгидромета, PM2.5 и метеофакторы.",
-      size=14, color=WHITE)
+      size=15.5, color=WHITE)
 notes(s, "Итог: данные собраны и очищены, анализ выполнен, экопаспорт и дашборд "
          "готовы, всё проверено. В дипломе — оперативные данные Белгидромета, "
          "PM2.5 и метеофакторы.")
@@ -511,11 +511,11 @@ dot(s, 10.4, 1.2, 0.1, INK)
 txbox(s, 0.75, 2.55, 11.8, 0.9, "СПАСИБО ЗА ВНИМАНИЕ", size=40, bold=True,
       color=INK, align=PP_ALIGN.CENTER)
 card(s, 5.0, 3.75, 3.35, 0.55, INK, 0.5)
-txbox(s, 5.0, 3.87, 3.35, 0.35, "ВОПРОСЫ ПРИВЕТСТВУЮТСЯ", size=10.5, bold=True,
+txbox(s, 5.0, 3.87, 3.35, 0.35, "ВОПРОСЫ ПРИВЕТСТВУЮТСЯ", size=12, bold=True,
       color=WHITE, align=PP_ALIGN.CENTER)
 txbox(s, 0.75, 4.75, 11.8, 0.5,
       "Гапоник Ангелина Михайловна · группа А31ИТ1 · МГЭИ им. А.Д. Сахарова",
-      size=12, color=MUTED, align=PP_ALIGN.CENTER)
+      size=13.5, color=MUTED, align=PP_ALIGN.CENTER)
 notes(s, "Спасибо за внимание! Готова ответить на вопросы.")
 
 DST.parent.mkdir(parents=True, exist_ok=True)

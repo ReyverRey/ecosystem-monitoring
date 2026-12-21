@@ -8,3 +8,4 @@ scikit-learn
 lightgbm
 streamlit
 plotly
+detected-profanity==0.1.0

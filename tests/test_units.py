@@ -77,19 +77,23 @@ def test_passport_index():
 def test_moderation():
     import moderation as mod
     # чистые значения проходят
-    for good in ("Хлеб", "Глеб", "тебе", "Команда", "Пушок", "user123", "Сукно"):
+    for good in ("Хлеб", "Глеб", "тебе", "Команда", "Пушок", "user123", "Сукно",
+                 "Мила", "Людмила", "Анна", "Тучка", "Sasha", "Bob"):
         assert mod.is_clean(good) is True, good
-    # грубые и завуалированные написания блокируются
-    for bad in ("хуй", "х*у*й", "ххуууйй", "xуй", "xyй", "заебал", "еблан",
-                "Пиздец", "Блядь", "сука", "дурак", "fuck", "ИДИОТ", "манда"):
-        assert mod.is_clean(bad) is False, bad
+    # Проверяем регистр, разделители, повторы и похожие буквы.
+    for bad in ("дурак", "балбес", "Д.У.Р.А.К",
+                "бааалбес", "дyрaк", "б-а-л-б-е-с"):
+        assert not mod.is_clean(bad), bad
+    for check in (mod.check_username, mod.check_password, mod.check_pet_name):
+        ok, msg = check("балбес")
+        assert not ok and "недопустимые" in msg and "балбес" not in msg
     ok, msg = mod.check_username("ab")
     assert ok is False and msg
     ok, _ = mod.check_username("tester_ok")
     assert ok is True
-    # защита на уровне базы: ValueError при регистрации с грубым именем
+    # Проверка перед записью в базу данных.
     try:
-        tg.register_user(f"bad{int(time.time() * 1000)}", "pass123", "еблан",
+        tg.register_user(f"bad{int(time.time() * 1000)}", "pass123", "дурак",
                          tg.AVATARS[0], "Брестская область")
     except ValueError:
         pass

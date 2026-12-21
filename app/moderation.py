@@ -1,44 +1,16 @@
-"""Модерация пользовательского ввода: проверка на грубые и нецензурные слова.
-
-Применяется к любым текстовым полям, которые вводит пользователь (имя, пароль,
-имя питомца), — недопустимые слова отклоняются до записи в базу данных.
-В сообщении об ошибке само слово не повторяется.
-"""
+"""Проверка имени пользователя, пароля и имени питомца перед сохранением."""
 import re
 
-# Обход завуалированного написания: «х*у*й», «ххуууйй», «xуй» (латиница).
-# Проверка ведётся по нормализованной строке: нижний регистр, «ё» -> «е»,
-# замена похожих цифр и символов, удаление всего, кроме букв и цифр,
-# схлопывание повторов букв.
-_TRANSLIT = {"0": "о", "1": "и", "3": "е", "4": "а", "5": "с", "7": "т",
-             "@": "а", "$": "с"}
+from detected_profanity.lexicon import EN_FORMS, RU_FORMS, TRANSLIT_FORMS
 
-_BANNED_PATTERNS = [
-    # нецензурная лексика
-    r"ху[йияе]",
-    r"пизд", r"пзда",
-    r"бля[дтх]", r"бл[еэ]д",
-    # семейство «еб»: перед «еб» не стоят т/с/л/н/м/в, чтобы не ловить
-    # «тебе», «себе», «неба», «хлеб», «Глеб»
-    r"(?<![тслнмв])еб[аблунеиь]",
-    r"мудак", r"мудо", r"говн", r"гавн", r"дерьм", r"дур[ья]",
-    r"залуп", r"гандон", r"дроч", r"(?<!ко)манда", r"шлюх",
-    r"сук[аиоуые]", r"жоп", r"срак", r"пидор", r"пидр", r"педик", r"гомосек",
-    # оскорбления
-    r"идиот", r"дебил", r"тупой", r"тупиц", r"тупог", r"дурак", r"дурач",
-    r"урод", r"тварь", r"гнида", r"мерзавц", r"подонк", r"негодяй", r"гадин",
-    r"скотин",
-    # английский мат
-    r"fuck", r"shit", r"bitch", r"cunt", r"dick", r"whore", r"slut",
-    r"nigg", r"bastard", r"asshole",
-]
-
-_PATTERNS = [re.compile(p) for p in _BANNED_PATTERNS]
-
-# Похожие латинские буквы -> кириллица (обход «xуй», «xyй» и т. п.);
-# английский мат при этом проверяется по исходной форме строки.
-_LAT2CYR = str.maketrans({"a": "а", "c": "с", "e": "е", "o": "о", "p": "р",
-                          "x": "х", "y": "у", "k": "к", "m": "м", "b": "б"})
+# Готовый словарь библиотеки хранится вне программы и работает без сети.
+_VOCABULARY = frozenset(RU_FORMS + EN_FORMS + TRANSLIT_FORMS)
+_BLOCKED_WORDS = ("дурак", "балбес")
+_LOOKALIKES = str.maketrans({
+    "ё": "е", "0": "о", "1": "и", "3": "е", "4": "а", "5": "с", "7": "т",
+    "@": "а", "$": "с", "a": "а", "c": "с", "e": "е", "o": "о", "p": "р",
+    "x": "х", "y": "у", "k": "к", "m": "м", "b": "б",
+})
 
 USERNAME_RE = re.compile(r"^[A-Za-zА-Яа-яЁё0-9_-]{3,20}$")
 PETNAME_RE = re.compile(r"^[A-Za-zА-Яа-яЁё0-9 _.\-]{2,24}$")
@@ -47,21 +19,26 @@ _BLOCKED_MSG = "содержит недопустимые слова — выб�
 
 
 def _norm(text: str) -> str:
-    t = str(text).lower().replace("ё", "е")
-    for k, v in _TRANSLIT.items():
-        t = t.replace(k, v)
-    t = re.sub(r"[^0-9a-zа-я]", "", t)
-    t = re.sub(r"(.)\1+", r"\1", t)
-    return t
+    """Учитываем похожие буквы, повторения и разделители в словах."""
+    folded = text.lower().translate(_LOOKALIKES)
+    joined = re.sub(r"[^0-9a-zа-я]", "", folded)
+    return re.sub(r"(.)\1+", r"\1", joined)
 
 
 def is_clean(*texts) -> bool:
-    """True, если ни одно из значений не содержит запрещённых слов."""
-    for text in texts:
-        norm = _norm(text)
-        folded = norm.translate(_LAT2CYR)
-        for pat in _PATTERNS:
-            if pat.search(norm) or pat.search(folded):
+    """Проверяем каждое поле отдельно, не записывая его содержимое в журнал."""
+    for value in texts:
+        text = str(value).lower().replace("ё", "е")
+        normalized = _norm(text)
+        if any(word in normalized for word in _BLOCKED_WORDS):
+            return False
+        # Сравниваем целые слова: похожие имена не считаем нарушением.
+        tokens = re.findall(r"[a-zа-я]+", text)
+        tokens.extend(re.split(r"[0-9_\s-]+", text))
+        tokens.append(text)
+        for token in tokens:
+            joined = re.sub(r"[^a-zа-я]", "", token)
+            if joined in _VOCABULARY or _norm(token) in _VOCABULARY:
                 return False
     return True
 
